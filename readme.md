@@ -74,6 +74,7 @@ e.g. `cargo run -q -- sync`
 ## 0.2.0
 
 - Introduce proper context-based error handling chains.
+- Fix 'name' not being handled correctly when adding dependencies
 
 ## 0.1.0
 
