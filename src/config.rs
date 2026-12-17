@@ -72,7 +72,7 @@ pub fn load_config() -> Result<HyraxConfig> {
         return Ok(HyraxConfig::default());
     }
 
-    let contents = read_to_string(path).expect("Could not read config file.");
+    let contents = read_to_string(path).context("Could not read config file.")?;
     let config: HyraxConfig =
         toml::from_str(&contents).context("Could not parse contents of hyrax.toml")?;
 

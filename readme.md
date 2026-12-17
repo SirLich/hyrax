@@ -69,3 +69,10 @@ e.g. `cargo run -q --`
 
 e.g. `cargo run -q -- sync`
 
+# Version History
+
+## 0.2.0
+
+## 0.1.0
+
+The initial release of Hyrax

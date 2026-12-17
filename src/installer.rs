@@ -4,7 +4,7 @@ use crate::{
     config::{load_config, save_config, HyraxDependency},
 };
 use anyhow::{self};
-use anyhow::{bail, Result};
+use anyhow::{bail, Result, Context};
 use chrono::{DateTime, Utc};
 use git2::{Direction, ObjectType, Oid, Repository};
 use inquire::Confirm;
@@ -33,7 +33,7 @@ pub fn add(params: AddParams) -> Result<()> {
     let mut dependency: HyraxDependency = params.into();
     if dependency.version.is_empty() {
         dependency.version =
-            get_default_branch(&dependency.url).expect("Could not resolve default branch.");
+            get_default_branch(&dependency.url).context("Could not resolve default branch.")?;
     }
     config.dependencies.push(dependency);
 
@@ -54,7 +54,7 @@ fn get_default_branch(repo_url: &str) -> Result<String, git2::Error> {
 }
 
 pub fn check(params: &CheckParams) -> Result<()> {
-    let config = load_config().expect("Could not load config.");
+    let config = load_config().context("Could not load config.")?;
 
     for dependency in config.dependencies {
         check_dependency(dependency, params);
