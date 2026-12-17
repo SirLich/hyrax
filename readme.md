@@ -76,6 +76,8 @@ e.g. `cargo run -q -- sync`
 - Introduce proper context-based error handling chains.
 - Fix 'name' not being handled correctly when adding dependencies
 - Added hyrax list command
+- Add ability to check single dependency
+- Add ability to sync single dependency
 
 ## 0.1.0
 

@@ -38,6 +38,12 @@ impl HyraxConfig {
             .iter()
             .find(|dependency| dependency.name == name)
     }
+
+    pub fn get_dependency_by_name_mut(&mut self, name: &str) -> Option<&mut HyraxDependency> {
+    self.dependencies
+        .iter_mut()
+        .find(|dependency| dependency.name == name)
+    }
 }
 
 impl HyraxDependency {

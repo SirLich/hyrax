@@ -49,6 +49,8 @@ pub struct AddParams {
 
 #[derive(Debug, Args)]
 pub struct SyncParams {
+    pub dependency_name: Option<String>,
+
     /// Updates dependencies to the latest version.
     #[arg(short, long)]
     pub update: bool,

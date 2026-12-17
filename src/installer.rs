@@ -218,9 +218,18 @@ pub fn check_dependency(dependency: &HyraxDependency, _params: &CheckParams) {
 pub fn sync(params: &SyncParams) -> Result<()> {
     let mut config = load_config().expect("Could not load config.");
 
-    for dependency in &mut config.dependencies {
-        sync_dependency(dependency, &params).expect("Failed to sync dependency")
+    if let Some(name) = &params.dependency_name {
+        if let Some(dependency) = config.get_dependency_by_name_mut(name) {
+            sync_dependency(dependency, &params).expect("Failed to sync dependency")
+        } else {
+            println!("Dependency '{}' not found.", name.yellow());
+        }
+    } else {
+        for dependency in &mut config.dependencies {
+            sync_dependency(dependency, &params).expect("Failed to sync dependency")
+        }
     }
+    
 
     save_config(&config).expect("Failed to save config");
 
@@ -371,6 +380,8 @@ pub fn sync_dependency_with_source_remap(
     // Clear the output directory.
     if move_to.exists() {
         std::fs::remove_dir_all(&move_to)?;
+    } else {
+        std::fs::create_dir_all(&move_to)?;
     }
 
     std::fs::rename(move_from, move_to).expect("Failed to move from source to destination");
