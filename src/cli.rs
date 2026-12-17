@@ -61,6 +61,9 @@ pub struct SyncParams {
 #[derive(Debug, Args)]
 pub struct CheckParams {}
 
+#[derive(Debug, Args)]
+pub struct ListParams {}
+
 #[derive(Subcommand, Debug)]
 pub enum Command {
     /// Add a new dependency to the project.
@@ -71,4 +74,7 @@ pub enum Command {
 
     /// Checks whether your dependencies are up to date.
     Check(CheckParams),
+
+    /// Lists infomation, without checking anything in particular.
+    List(ListParams),
 }

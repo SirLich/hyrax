@@ -39,6 +39,9 @@ fn execute(command: Command) -> anyhow::Result<()> {
             installer::check(&params)
                 .context("Could not check dependencies")?;
         }
+        Command::List(params) => {
+            installer::list(&params).context("Could not list dependencies")?;
+        }
     }
 
     Ok(())

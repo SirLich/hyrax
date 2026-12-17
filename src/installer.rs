@@ -1,4 +1,4 @@
-use crate::cli::{CheckParams, SyncParams};
+use crate::cli::{CheckParams, ListParams, SyncParams};
 use crate::config::config_exists;
 use crate::{
     cli::AddParams,
@@ -56,6 +56,42 @@ fn get_default_branch(repo_url: &str) -> Result<String, git2::Error> {
     let branch = buf.as_str().unwrap_or("").to_string();
 
     Ok(branch)
+}
+
+pub fn list(_params: &ListParams) -> Result<()> {
+    let config = load_config().context("Could not load config.")?;
+
+    for dependency in &config.dependencies {
+        let source = dependency.source.as_ref()
+            .map(|path| path.display().to_string())
+            .unwrap_or("No source remap".to_string());
+
+        let version_lock = dependency.version_lock
+            .as_deref()
+            .unwrap_or("No lock (dependency not installed?)");
+
+        println!("{}\n - Url: {}\n - Source: {}\n - Destination: {}\n - Version: {}\n - Version Lock: {}", 
+            dependency.name.yellow(), 
+            dependency.url.italic(),
+            source.italic(),
+            dependency.destination.display().to_string().italic(),
+            dependency.version.italic(),
+            version_lock.italic()
+
+        )
+    }
+
+    if !config_exists() {
+        println!(
+            "No hyrax.toml detected. Use hyrax add [...] to add your first dependency."
+        );
+    } else if config.dependencies.len() == 0 {
+        println!(
+            "hyrax.toml exists, but there are no dependencies listed. Use hyrax add [...] to add your first dependency."
+        );
+    }
+
+    Ok(())
 }
 
 pub fn check(params: &CheckParams) -> Result<()> {
