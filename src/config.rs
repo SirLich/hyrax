@@ -32,6 +32,14 @@ impl From<AddParams> for HyraxDependency {
     }
 }
 
+impl HyraxConfig {
+    pub fn get_dependency_by_name(&self, name: &str) -> Option<&HyraxDependency> {
+        self.dependencies
+            .iter()
+            .find(|dependency| dependency.name == name)
+    }
+}
+
 impl HyraxDependency {
     /// If true, we only wish to install a portion of the repo
     pub fn has_source_remap(&self) -> bool {

@@ -59,7 +59,9 @@ pub struct SyncParams {
 }
 
 #[derive(Debug, Args)]
-pub struct CheckParams {}
+pub struct CheckParams {
+    pub dependency_name: Option<String>,
+}
 
 #[derive(Debug, Args)]
 pub struct ListParams {}

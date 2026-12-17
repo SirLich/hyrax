@@ -97,8 +97,16 @@ pub fn list(_params: &ListParams) -> Result<()> {
 pub fn check(params: &CheckParams) -> Result<()> {
     let config = load_config().context("Could not load config.")?;
 
-    for dependency in &config.dependencies {
-        check_dependency(dependency, params);
+    if let Some(name) = &params.dependency_name {
+        if let Some(dependency) = config.get_dependency_by_name(name) {
+            check_dependency(dependency, params);
+        } else {
+            println!("Dependency '{}' not found.", name.yellow());
+        }
+    } else {
+        for dependency in &config.dependencies {
+            check_dependency(dependency, params);
+        }
     }
 
     if !config_exists() {

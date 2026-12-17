@@ -3,3 +3,10 @@ name = "test"
 url = "https://github.com/kenyoni-software/godot-addons"
 version = "refs/heads/main"
 destination = "test"
+
+[[dependencies]]
+name = "pot_generation"
+url = "https://github.com/kenyoni-software/godot-addons"
+version = "refs/heads/main"
+destination = "addons/pot_generation"
+source = "addons/kenyoni/pot_generation"
