@@ -1,4 +1,5 @@
 use crate::cli::{CheckParams, SyncParams};
+use crate::config::config_exists;
 use crate::{
     cli::AddParams,
     config::{load_config, save_config, HyraxDependency},
@@ -24,21 +25,25 @@ enum VersionType {
 pub fn add(params: AddParams) -> Result<()> {
     let mut config = load_config().expect("Could not load config.");
 
+    let dependency_name = params.name.clone();
+
     for dependency in &config.dependencies {
         if dependency.name == params.name {
-            bail!("This dependency already exists.");
+            bail!("Dependency {} already exists.", dependency_name.yellow());
         }
     }
-
+    
     let mut dependency: HyraxDependency = params.into();
+
     if dependency.version.is_empty() {
         dependency.version =
             get_default_branch(&dependency.url).context("Could not resolve default branch.")?;
     }
     config.dependencies.push(dependency);
 
-    save_config(&config).expect("Could not save config.");
+    save_config(&config).context("Could not save config.")?;
 
+    print!("Added {} dependency. Run hyrax sync to install.", dependency_name.yellow());
     return Ok(());
 }
 
@@ -56,9 +61,20 @@ fn get_default_branch(repo_url: &str) -> Result<String, git2::Error> {
 pub fn check(params: &CheckParams) -> Result<()> {
     let config = load_config().context("Could not load config.")?;
 
-    for dependency in config.dependencies {
+    for dependency in &config.dependencies {
         check_dependency(dependency, params);
     }
+
+    if !config_exists() {
+        println!(
+            "No hyrax.toml detected. Use hyrax add [...] to add your first dependency."
+        );
+    } else if config.dependencies.len() == 0 {
+        println!(
+            "hyrax.toml exists, but there are no dependencies listed. Use hyrax add [...] to add your first dependency."
+        );
+    }
+    
     Ok(())
 }
 
@@ -103,7 +119,7 @@ fn get_commit_time(repository: &Repository, sha: &str) -> String {
     datetime.to_rfc3339()
 }
 
-pub fn check_dependency(dependency: HyraxDependency, _params: &CheckParams) {
+pub fn check_dependency(dependency: &HyraxDependency, _params: &CheckParams) {
     let install_dir: PathBuf = TempDir::new().unwrap().path().to_path_buf();
     let repository =
         install_repository(&dependency, &install_dir).expect("Could not install repository");
@@ -117,11 +133,11 @@ pub fn check_dependency(dependency: HyraxDependency, _params: &CheckParams) {
         return;
     }
 
-    let installed_version = dependency.version_lock.unwrap();
+    let installed_version = dependency.version_lock.as_ref().unwrap();
     let installed_type = get_version_type(&repository, &installed_version);
 
-    let desired_version = dependency.version;
-    let desired_type = get_version_type(&repository, &desired_version);
+    let desired_version = &dependency.version;
+    let desired_type: VersionType = get_version_type(&repository, &desired_version);
 
     if installed_type == VersionType::SHA {
         println!(
@@ -135,7 +151,7 @@ pub fn check_dependency(dependency: HyraxDependency, _params: &CheckParams) {
     let available_version =
         get_repo_sha(&repository).expect("Could not evaluate available version");
 
-    if installed_version == available_version {
+    if *installed_version == available_version {
         println!(
             "{} is up to date {}",
             dependency.name.green().bold(),

@@ -73,6 +73,8 @@ e.g. `cargo run -q -- sync`
 
 ## 0.2.0
 
+- Introduce proper context-based error handling chains.
+
 ## 0.1.0
 
 The initial release of Hyrax

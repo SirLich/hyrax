@@ -22,6 +22,7 @@ pub struct HyraxDependency {
 impl From<AddParams> for HyraxDependency {
     fn from(params: AddParams) -> Self {
         HyraxDependency {
+            name: params.name,
             url: params.url,
             destination: params.destination,
             source: params.source,
@@ -63,6 +64,11 @@ pub struct HyraxConfig {
 
 pub fn get_config_path() -> PathBuf {
     PathBuf::from("hyrax.toml")
+}
+
+pub fn config_exists() -> bool {
+    let path = get_config_path();
+    return path.exists();
 }
 
 pub fn load_config() -> Result<HyraxConfig> {

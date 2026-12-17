@@ -1,1 +1,35 @@
-sdf
+[[dependencies]]
+name = ""
+url = "https://github.com/kenyoni-software/godot-addons"
+version = "refs/heads/main"
+destination = "test"
+
+[[dependencies]]
+name = ""
+url = "https://github.com/kenyoni-software/godot-addons"
+version = "refs/heads/main"
+destination = "test"
+
+[[dependencies]]
+name = ""
+url = "https://github.com/kenyoni-software/godot-addons"
+version = "refs/heads/main"
+destination = "test"
+
+[[dependencies]]
+name = ""
+url = "https://github.com/kenyoni-software/godot-addons"
+version = "refs/heads/main"
+destination = "test"
+
+[[dependencies]]
+name = ""
+url = "https://github.com/kenyoni-software/godot-addons"
+version = "refs/heads/main"
+destination = "test"
+
+[[dependencies]]
+name = "test"
+url = "https://github.com/kenyoni-software/godot-addons"
+version = "refs/heads/main"
+destination = "test"
